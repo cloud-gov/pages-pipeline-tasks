@@ -37,6 +37,8 @@ base: &base
 #! this was close to being for-loopable but it's hard to make work for root level variables
 env_cf:
   <<: *base
+  #@yaml/map-key-override
+  CF_API: ((((deploy-env))-cf-api))
   CF_SPACE: #@ spaces()["env_cf"]
   CF_USERNAME: #@ usernames()["env_cf"]
   CF_PASSWORD: #@ passwords()["env_cf"]
